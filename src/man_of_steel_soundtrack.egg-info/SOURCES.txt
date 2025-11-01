@@ -1,0 +1,14 @@
+README.md
+setup.py
+src/cli/__init__.py
+src/cli/config.py
+src/cli/monitor.py
+src/cli/scheduler.py
+src/cli/soundtrack.py
+src/cli/utils.py
+src/man_of_steel_soundtrack.egg-info/PKG-INFO
+src/man_of_steel_soundtrack.egg-info/SOURCES.txt
+src/man_of_steel_soundtrack.egg-info/dependency_links.txt
+src/man_of_steel_soundtrack.egg-info/entry_points.txt
+src/man_of_steel_soundtrack.egg-info/requires.txt
+src/man_of_steel_soundtrack.egg-info/top_level.txt

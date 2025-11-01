@@ -1,0 +1,15 @@
+{
+  "drumProbability": 150,
+  "reverbTime": -5.0,
+  "volume": 20.0,
+  "buildSpeed": "not a number",
+  "orchestraEnabled": "yes",
+  "orchestraMidiPort": 12345,
+  "orchestraVolume": -100.0,
+  "advanced": {
+    "polymeterProbability": -10,
+    "lowpassCutoff": "invalid",
+    "bufferSize": 1,
+    "sampleRate": 8000
+  }
+}

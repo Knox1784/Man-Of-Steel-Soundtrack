@@ -1,0 +1,81 @@
+# Man of Steel Soundtrack - Git除外設定
+# Git version control exclusion patterns
+
+# Python関連 / Python-related
+__pycache__/                    # Pythonバイトコードキャッシュ
+*.py[cod]                       # コンパイル済みPythonファイル
+*$py.class                      # Pythonクラスファイル
+*.so                            # 共有オブジェクトファイル
+
+# Python仮想環境 / Python virtual environments
+venv/                           # 仮想環境ディレクトリ
+env/                            # 代替仮想環境名
+ENV/                            # 大文字版
+.venv/                          # ドット付き仮想環境
+
+# Python配布・ビルド / Python distribution/build
+dist/                           # 配布パッケージ
+build/                          # ビルド成果物
+*.egg-info/                     # パッケージメタデータ
+*.egg                           # Eggファイル
+.eggs/                          # Eggキャッシュ
+
+# Haskell関連 / Haskell-related
+*.hi                            # Haskellインターフェースファイル
+*.o                             # オブジェクトファイル
+.stack-work/                    # Stack作業ディレクトリ
+dist-newstyle/                  # Cabalビルド成果物
+cabal.project.local             # ローカルCabalプロジェクト設定
+.ghc.environment.*              # GHC環境ファイル
+
+# SuperCollider関連 / SuperCollider-related
+*.sc~                           # SuperColliderバックアップファイル
+scsynth.log                     # SuperColliderログ
+
+# ユーザー設定（ホームディレクトリ） / User config (home directory)
+# Note: これらはホームディレクトリにあるためGit管理外だが、参考として記載
+# ~/.config/man-of-steel-soundtrack/config.json
+# ~/.config/man-of-steel-soundtrack/phases.json
+# ~/.config/man-of-steel-soundtrack/soundtrack.pid
+
+# テスト・カバレッジ / Testing & Coverage
+.pytest_cache/                  # Pytestキャッシュ
+.coverage                       # カバレッジデータ
+htmlcov/                        # カバレッジHTMLレポート
+*.cover                         # カバレッジファイル
+
+# IDE / エディタ / IDEs & Editors
+.vscode/                        # Visual Studio Code設定
+.idea/                          # IntelliJ IDEA設定
+*.swp                           # Vimスワップファイル
+*.swo                           # Vim追加スワップファイル
+*~                              # バックアップファイル
+.DS_Store                       # macOSファイルシステムメタデータ
+Thumbs.db                       # Windowsサムネイルキャッシュ
+
+# ログファイル / Log files
+*.log                           # 汎用ログファイル
+npm-debug.log*                  # NPMデバッグログ
+
+# 環境変数 / Environment variables
+.env                            # 環境変数ファイル
+.env.local                      # ローカル環境変数
+.env.*.local                    # 環境別ローカル設定
+
+# 一時ファイル / Temporary files
+*.tmp                           # 一時ファイル
+*.temp                          # 一時ファイル（別名）
+tmp/                            # 一時ディレクトリ
+temp/                           # 一時ディレクトリ（別名）
+
+# オーディオ出力（テスト用録音） / Audio output (test recordings)
+*.wav                           # WAVファイル（テスト録音）
+*.aiff                          # AIFFファイル
+*.mp3                           # MP3ファイル
+recordings/                     # 録音ディレクトリ
+
+# macOS Audio / macOS固有オーディオ
+.Audio/                         # Audioキャッシュ
+
+# Local runtime home (when overriding HOME during tests)
+.home/

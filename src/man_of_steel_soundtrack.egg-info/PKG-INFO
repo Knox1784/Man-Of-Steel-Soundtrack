@@ -1,0 +1,26 @@
+Metadata-Version: 2.4
+Name: man-of-steel-soundtrack
+Version: 1.0.0
+Summary: Hans Zimmer's Man of Steel inspired cinematic ambient soundtrack generator
+Author: Your Name
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: End Users/Desktop
+Classifier: Topic :: Multimedia :: Sound/Audio
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Requires-Python: >=3.10
+Requires-Dist: click>=8.1.0
+Requires-Dist: python-osc>=1.8.0
+Requires-Dist: schedule>=1.2.0
+Requires-Dist: jsonschema>=4.20.0
+Requires-Dist: psutil>=5.9.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.4.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.1.0; extra == "dev"
+Requires-Dist: black>=23.0.0; extra == "dev"
+Dynamic: author
+Dynamic: classifier
+Dynamic: provides-extra
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary

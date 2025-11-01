@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://man-of-steel-soundtrack.local/config-schema.json",
+  "title": "Man of Steel Soundtrack Configuration",
+  "description": "Configuration schema for the cinematic ambient soundtrack generator",
+  "type": "object",
+  "properties": {
+    "drumProbability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 20,
+      "description": "Probability of drum events occurring (percentage). 20% = approximately one drum every 5 seconds. Landscape: 10% = distant thunder in a quiet forest, 30% = regular heartbeat of a city construction.",
+      "examples": [10, 20, 30]
+    },
+    "reverbTime": {
+      "type": "number",
+      "minimum": 2,
+      "maximum": 15,
+      "default": 8,
+      "description": "Reverb decay time T60 in seconds. 8 seconds = cathedral-like grand spatial sense. Recommended: 6-10 seconds for massive hall effect.",
+      "examples": [6, 8, 10]
+    },
+    "volume": {
+      "type": "number",
+      "minimum": -60,
+      "maximum": 0,
+      "default": -14,
+      "description": "Overall volume in decibels (dB). -14 dB = comfortable background music level. Recommended: -18 to -10 dB to avoid hearing fatigue.",
+      "examples": [-18, -14, -10]
+    },
+    "buildSpeed": {
+      "type": "number",
+      "minimum": 10,
+      "maximum": 60,
+      "default": 30,
+      "description": "Build phase duration in minutes. 30 minutes = gradual build-up. Recommended: 20-40 minutes for subtle long-term breathing.",
+      "examples": [20, 30, 40]
+    },
+    "orchestraEnabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable orchestra layer (P3 optional feature). Requires external VST/AU orchestral libraries (e.g., Spitfire Audio)."
+    },
+    "orchestraMidiPort": {
+      "type": "string",
+      "description": "MIDI port name for orchestra layer (e.g., 'IAC Driver Bus 1'). Only used if orchestraEnabled is true.",
+      "examples": ["IAC Driver Bus 1", "External MIDI 1"]
+    },
+    "orchestraVolume": {
+      "type": "number",
+      "minimum": -60,
+      "maximum": -6,
+      "default": -18,
+      "description": "Orchestra layer volume in dB. Must be at least -18 dB below main audio to function as background harmonic color."
+    },
+    "advanced": {
+      "type": "object",
+      "description": "Advanced settings for experienced users. Modify with caution.",
+      "properties": {
+        "polymeterProbability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 15,
+          "description": "Probability of introducing polymeter (3:2 or 5:4) rhythms. 15% = occasional subtle complexity."
+        },
+        "lowpassCutoff": {
+          "type": "number",
+          "minimum": 100,
+          "maximum": 500,
+          "default": 200,
+          "description": "Lowpass filter cutoff frequency in Hz for reverb output. 200 Hz = prevents low-frequency muddiness."
+        },
+        "bufferSize": {
+          "type": "integer",
+          "enum": [128, 256, 512, 1024],
+          "default": 512,
+          "description": "Audio buffer size in samples. 512 = ~12ms latency, balanced CPU usage. Lower = more CPU, higher = more latency."
+        },
+        "sampleRate": {
+          "type": "integer",
+          "enum": [44100, 48000, 96000],
+          "default": 48000,
+          "description": "Audio sample rate in Hz. 48000 = broadcast standard, good quality."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["drumProbability", "reverbTime", "volume", "buildSpeed"],
+  "additionalProperties": false,
+  "examples": [
+    {
+      "drumProbability": 20,
+      "reverbTime": 8,
+      "volume": -14,
+      "buildSpeed": 30,
+      "orchestraEnabled": false
+    },
+    {
+      "drumProbability": 15,
+      "reverbTime": 10,
+      "volume": -12,
+      "buildSpeed": 40,
+      "orchestraEnabled": true,
+      "orchestraMidiPort": "IAC Driver Bus 1",
+      "orchestraVolume": -20,
+      "advanced": {
+        "polymeterProbability": 20,
+        "lowpassCutoff": 180,
+        "bufferSize": 512,
+        "sampleRate": 48000
+      }
+    }
+  ]
+}

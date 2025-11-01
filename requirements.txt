@@ -1,0 +1,25 @@
+# Python dependencies for Man of Steel Soundtrack Generator
+# 音源生成システムのPython依存関係
+
+# CLI framework - CLIコマンドラインインターフェース構築
+click>=8.1.0
+
+# OSC communication - SuperCollider/TidalCyclesとの通信プロトコル
+python-osc>=1.8.0
+
+# Task scheduling - ビルドフェーズの時間管理
+schedule>=1.2.0
+
+# JSON Schema validation - 設定ファイルのバリデーション
+jsonschema>=4.20.0
+
+# System monitoring - CPU/メモリ監視
+psutil>=5.9.0
+
+# MIDI communication - オーケストラレイヤー用MIDI接続 (P3 feature)
+python-rtmidi>=1.5.0
+
+# Development dependencies - 開発用依存関係
+pytest>=7.4.0
+pytest-cov>=4.1.0
+black>=23.0.0
